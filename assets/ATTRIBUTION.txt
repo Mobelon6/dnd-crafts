@@ -1,0 +1,19 @@
+# Иконки
+
+`hunt.svg`: Mantrap, Lorc, Game-icons.net. CC BY 3.0.
+
+- Источник: https://game-icons.net/1x1/lorc/mantrap.html
+- Лицензия: https://creativecommons.org/licenses/by/3.0/
+- SVG получен из набора Iconify `game-icons`; геометрия сохранена. В модуле используется как одноцветная маска.
+
+`harvest.svg`: Beef, Lucide Icons and Contributors. ISC License.
+
+- Источник: https://lucide.dev/icons/beef
+- Используется та же иконка стейка, что в согласованном макете.
+- Полная лицензия: `LUCIDE_LICENSE`.
+
+`cook.svg`: собственный векторный значок DIO Cookery (котелок).
+
+`dice/d4.svg`, `d6.svg`, `d8.svg`, `d10.svg`, `d12.svg`, `d20.svg`: собственные векторные значки костей DIO Cookery.
+
+`alchemy/*.svg`: original category illustrations created for DIO Crafts (creature, mineral, metal, powder, plant, liquid, general material).
