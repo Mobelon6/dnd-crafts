@@ -117,8 +117,8 @@ Hooks.on("updateCombat",()=>{if(activeGM()?.id===game.user.id)request("mealSweep
 Hooks.on("deleteCombat",combat=>{if(activeGM()?.id===game.user.id)request("mealSweep",{endedCombatId:combat.id}).catch(e=>console.warn(ID,e));});
 Hooks.on("updateActor",(actor,change)=>{if((Object.hasOwn(change,"system.attributes.hp.temp")||foundry.utils.hasProperty(change,"system.attributes.hp.temp"))&&activeGM()?.id===game.user.id)request("mealSweep",{}).catch(e=>console.warn(ID,e));if(Object.hasOwn(change,"system.attributes.hp.value")||foundry.utils.hasProperty(change,"system.attributes.hp.value"))recordDeath(actor);if(Object.hasOwn(change,"system.attributes.hp")||Object.hasOwn(change,"system.attributes.hp.value")||Object.hasOwn(change,"system.attributes.hp.max")||foundry.utils.hasProperty(change,"system.attributes.hp"))syncCorpseEligibility(actor).catch(e=>console.warn(ID,e));refresh();});
 for(const hook of ['createJournalEntry','updateJournalEntry'])Hooks.on(hook,journal=>{if(journal.getFlag?.(ID,'huntStore')||journal.getFlag?.(ID,'workflowStore'))getApp().refreshRequests();});
-Hooks.on("createToken",token=>syncCorpseEligibility(token.actor).catch(e=>console.warn(ID,e)));
-Hooks.on("updateToken",(token,change)=>{if(change.actorId!==undefined||change.actorLink!==undefined||change.delta!==undefined)syncCorpseEligibility(token.actor).catch(e=>console.warn(ID,e));});
+Hooks.on("createToken",token=>syncCorpseEligibility(null,token).catch(e=>console.warn(ID,e)));
+Hooks.on("updateToken",(token,change)=>{if(change.actorId!==undefined||change.actorLink!==undefined||change.delta!==undefined)syncCorpseEligibility(null,token).catch(e=>console.warn(ID,e));});
 Hooks.on("createActiveEffect",effect=>{recordDeath(effect.parent);refresh();});
 Hooks.on("updateActiveEffect",effect=>{recordDeath(effect.parent);refresh();});
 for(const hook of ["createItem","updateItem","deleteItem","controlToken","canvasReady","updateUser","updateSetting"])

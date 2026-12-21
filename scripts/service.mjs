@@ -358,11 +358,18 @@ export function recordDeath(actor) {
 }
 // Publish only availability when a player's Token actor does not expose HP.
 // No hit-point numbers or private NPC statistics are copied to token flags.
-export function syncCorpseEligibility(actor=null){
+export function syncCorpseEligibility(actor=null,changedToken=null){
  if(activeGM()?.id!==game.user.id)return Promise.resolve();
  const task=queue.then(async()=>{
-  for(const scene of game.scenes){const updates=[];
-   for(const token of scene.tokens){const a=token.actor;if(actor&&a?.uuid!==actor.uuid)continue;
+  // Token hooks and synthetic actors concern one scene document only.
+  // Read the live document inside the queue; it may already be gone.
+  const single=changedToken??(actor?.isToken?actor.token:null);
+  const parent=single?.parent;
+  if(single&&(!parent||game.scenes.get(parent.id)!==parent||parent.tokens.get(single.id)!==single))return;
+  for(const scene of single?[parent]:game.scenes){const updates=[];
+   for(const token of single?[single]:scene.tokens){
+    if(actor&&token.actorId!==actor.id)continue;
+    const a=token.actor;if(actor&&a?.uuid!==actor.uuid)continue;
     const hp=a?.system?.attributes?.hp,eligible=corpseHP(hp);
     const previous=token.getFlag?.(ID,"corpseEligible");if(eligible?previous!==true:previous===true)updates.push({_id:token.id,[`flags.${ID}.corpseEligible`]:eligible});
    }

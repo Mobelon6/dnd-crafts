@@ -89,7 +89,19 @@ export function matchRecipe(index,r,selected,{baseId=null,partial=false,herbal=f
   }return null;
  };return visit(0,new Set(),[]);
 }
-export function compatibleRecipes(index,selected,options={}){return [...index.recipes.values()].filter(r=>matchRecipe(index,r,selected,options));}
+export function compatibleRecipes(index,selected,options={}){
+ // Every valid recipe must contain each selected material. Buckets include
+ // alternatives and canonical aliases and preserve the original recipe order.
+ let candidates;
+ if(index.recipesByMaterial)for(const id of selected){
+  if(!id)continue;
+  const key=index.materials.get(id)?.identity?.canonicalId??id;
+  const rows=index.recipesByMaterial.get(key);
+  if(!rows)return [];
+  if(!candidates||rows.length<candidates.length)candidates=rows;
+ }
+ return (candidates??[...index.recipes.values()]).filter(r=>matchRecipe(index,r,selected,options));
+}
 export function nextIngredients(index,selected,options={}){
  const set=new Set();for(const r of compatibleRecipes(index,selected,{...options,partial:true}))for(const i of r.ingredients)for(const id of [i.ingredient_id,...i.alternatives.map(a=>a.ingredient_id)])if(!selected.includes(id)&&matchRecipe(index,r,[...selected,id],{...options,partial:true})&&(!options.accepts||options.accepts(r,id))){set.add(id);const canonical=index.materials.get(id)?.identity?.canonicalId;if(canonical)set.add(canonical);}return set;
 }
